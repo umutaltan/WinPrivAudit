@@ -1,0 +1,27 @@
+{
+    "version": "1.0",
+    "scan_time": "2026-04-17 19:27:37",
+    "results": {
+        "registry_audit": {
+            "AlwaysInstallElevated": [],
+            "UAC_Settings": {
+                "EnableLUA": 1,
+                "ConsentPromptBehaviorAdmin": 5
+            },
+            "Autologon_Credentials": {}
+        },
+        "service_audit": {
+            "UnquotedServicePaths": [
+                "Service: EpicOnlineServices | Path: C:\\Program Files (x86)\\Epic Games\\Epic Online Services\\service\\EpicOnlineServicesHost.exe"
+            ],
+            "SecuritySoftwareDetected": [
+                "Detected: Defender (Service Name: MDCoreSvc)",
+                "Detected: Defender (Service Name: WdNisSvc)",
+                "Detected: Defender (Service Name: WinDefend)"
+            ]
+        },
+        "permission_audit": {
+            "WritableDirectories": []
+        }
+    }
+}
