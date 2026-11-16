@@ -23,7 +23,7 @@ WinPrivAudit is a modular Windows Privilege Escalation auditing tool designed fo
 No external dependencies are required. The tool runs on pure Python 3.x using built-in libraries (`winreg`, `subprocess`, `os`, `json`).
 
 ```bash
-git clone https://github.com/USER/WinPrivAudit.git
+git clone https://github.com/umutaltan/WinPrivAudit.git
 cd WinPrivAudit
 python winprivaudit.py
 ```
@@ -38,6 +38,40 @@ python winprivaudit.py
 
 After completion, a detailed report will be generated as `winprivaudit_report.json`.
 
+## Sample Output
+
+```json
+{
+    "version": "1.0",
+    "scan_time": "2026-04-17 19:27:37",
+    "results": {
+        "registry_audit": {
+            "AlwaysInstallElevated": [],
+            "UAC_Settings": {
+                "EnableLUA": 1,
+                "ConsentPromptBehaviorAdmin": 5
+            },
+            "Autologon_Credentials": {}
+        },
+        "service_audit": {
+            "UnquotedServicePaths": [
+                "Service: ExampleSvc | Path: C:\\Program Files (x86)\\Example Vendor\\Example Service\\ExampleHost.exe"
+            ],
+            "SecuritySoftwareDetected": [
+                "Detected: Defender (Service Name: MDCoreSvc)",
+                "Detected: Defender (Service Name: WdNisSvc)",
+                "Detected: Defender (Service Name: WinDefend)"
+            ]
+        },
+        "permission_audit": {
+            "WritableDirectories": []
+        }
+    }
+}
+```
+
+An unquoted service path is only exploitable when the `permission_audit` stage also reports that directory as writable by a standard user — the tool chains the two checks automatically.
+
 ## Project Structure
 
 - `winprivaudit.py`: The main orchestrator and entry point.
@@ -48,6 +82,10 @@ After completion, a detailed report will be generated as `winprivaudit_report.js
 
 This tool is for educational and authorized security auditing purposes only. Unauthorized use against systems you do not have permission to test is illegal and unethical.
 
+## License
+
+MIT — see [LICENSE](LICENSE).
+
 ---
-**Author:** Umut
+**Author:** [umutaltan](https://github.com/umutaltan)
 **Version:** 1.0
